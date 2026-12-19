@@ -155,4 +155,12 @@
         <item quantity="many">%d країн</item>
         <item quantity="other">%d країн</item>
     </plurals>
+
+    <!-- App Story & Illustration strings -->
+    <string name="about_title">Про застосунок</string>
+    <string name="about_story">Travelling почався під час моєї імміграції до Канади, коли мені постійно доводилося перелічувати всі країни, які я відвідав, із датами. Я зробив застосунок, який був потрібен мені тоді: простий запис країн і міст, які ви відвідали. Ілюстрації моєї сестри, Анни Турської.</string>
+    <string name="content_description_illustration_story">Листівка з ілюстрацією мандрівника для історії застосунку від Анни Турської</string>
+    <string name="content_description_illustration_empty_state">Листівка з ілюстрацією мандрівника для порожнього стану від Анни Турської</string>
+    <string name="content_description_illustration_share">Баннер з ілюстрацією та кількістю відвіданих країн від Анни Турської</string>
+    <string name="action_about">Про застосунок</string>
 </resources>

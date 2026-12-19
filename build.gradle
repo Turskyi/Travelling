@@ -9,11 +9,6 @@ buildscript {
         build_tools_version = "37.0.0"
         min_sdk_version = 24
         target_sdk_version = 37
-/* to check the latest version @see
-https://play.google.com/console/u/0/developers/6867856033872987263/app/4975238491076611804/releases/overview
-*/
-        version_code = 27
-        version_name = "2.2.7"
     }
     repositories {
     }

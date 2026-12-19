@@ -109,6 +109,35 @@
             app:useCompatPadding="true"
             tools:visibility="visible" />
 
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardEmptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="80dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="#F5F0EB"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            app:cardPreventCornerOverlap="true"
+            app:cardUseCompatPadding="true"
+            tools:visibility="visible">
+
+            <ImageView
+                android:id="@+id/ivEmptyStatePostcard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/content_description_illustration_empty_state"
+                android:maxWidth="220dp"
+                android:maxHeight="220dp"
+                android:padding="8dp"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/img_traveler_square_1200" />
+        </androidx.cardview.widget.CardView>
+
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/floatBtnLarge"
             android:layout_width="wrap_content"

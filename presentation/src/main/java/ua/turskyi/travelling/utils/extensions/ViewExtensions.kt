@@ -3,8 +3,13 @@ package ua.turskyi.travelling.utils.extensions
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.Typeface
 import android.net.Uri
 import android.view.View
 import android.widget.TextView
@@ -73,12 +78,80 @@ inline fun View.showSnackWithAction(
 
 fun View.toast(@StringRes msgResId: Int) = context.toast(context.getString(msgResId))
 
+fun View.getShareBannerBitmap(): Bitmap {
+    val originalBitmap = BitmapFactory.decodeResource(
+        resources,
+        R.drawable.img_traveler_feature_graphic_1024x500
+    ) ?: return getScreenShot()
+
+    val bitmap = originalBitmap.copy(Bitmap.Config.ARGB_8888, true)
+    val canvas = Canvas(bitmap)
+
+    val countText = (this as? ua.turskyi.travelling.widgets.multilinecollapsingtoolbar.CollapsingToolbarLayoutExtension)?.title?.toString()
+        ?: context.getString(R.string.app_name)
+
+    val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#2C221E")
+        textSize = 38f
+        typeface = Typeface.create("casual", Typeface.BOLD)
+        textAlign = Paint.Align.CENTER
+    }
+
+    val textBounds = Rect()
+    textPaint.getTextBounds(countText, 0, countText.length, textBounds)
+    val textWidth = textPaint.measureText(countText)
+    val textHeight = textBounds.height().toFloat()
+
+    val paddingHorizontal = 40f
+    val paddingVertical = 20f
+
+    val badgeWidth = textWidth + (paddingHorizontal * 2f)
+    val badgeHeight = textHeight + (paddingVertical * 2f)
+
+    val centerX = bitmap.width / 2f
+    val topY = 28f
+
+    val rectLeft = centerX - (badgeWidth / 2f)
+    val rectTop = topY
+    val rectRight = centerX + (badgeWidth / 2f)
+    val rectBottom = topY + badgeHeight
+
+    // Card shadow
+    val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#33000000")
+        style = Paint.Style.FILL
+    }
+    canvas.drawRoundRect(RectF(rectLeft, rectTop + 4f, rectRight, rectBottom + 4f), 20f, 20f, shadowPaint)
+
+    // Cream paper background card
+    val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#F8F4EE")
+        style = Paint.Style.FILL
+    }
+    val cardRect = RectF(rectLeft, rectTop, rectRight, rectBottom)
+    canvas.drawRoundRect(cardRect, 20f, 20f, bgPaint)
+
+    // Card border
+    val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.parseColor("#D4C7B8")
+        style = Paint.Style.STROKE
+        strokeWidth = 3f
+    }
+    canvas.drawRoundRect(cardRect, 20f, 20f, strokePaint)
+
+    // Text centered in card
+    val textY = rectTop + paddingVertical + textHeight - (textBounds.bottom.toFloat() / 2f)
+    canvas.drawText(countText, centerX, textY, textPaint)
+
+    return bitmap
+}
+
 fun View.shareImageViaChooser() {
     val fileName: String = resources.getString(
         R.string.picture_file_name,
         SimpleDateFormat(context.getString(R.string.day_month_year), Locale.ENGLISH).format(Date())
     )
-    val bitmap: Bitmap = getScreenShot()
+    val bitmap: Bitmap = getShareBannerBitmap()
     val file: File = bitmap.convertBitmapToFile(context, fileName)
     val uri: Uri =
         FileProvider.getUriForFile(
@@ -116,7 +189,7 @@ fun View.shareViaFacebook(fragment: Fragment) {
         ShareHashtag.Builder()
             .setHashtag(resources.getString(R.string.share_massage, APPLICATION_ID))
             .build()
-    val bitmap: Bitmap = getScreenShot()
+    val bitmap: Bitmap = getShareBannerBitmap()
     val sharePhoto: SharePhoto = SharePhoto.Builder().setBitmap(bitmap).setCaption(
         resources.getString(
             R.string.picture_name, SimpleDateFormat(

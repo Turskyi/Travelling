@@ -69,6 +69,15 @@ class AccountActivity : AppCompatActivity() {
             )
             startActivity(intent)
         }
+
+        binding.btnAbout.setOnClickListener {
+            startActivity(
+                Intent(
+                    this,
+                    ua.turskyi.travelling.features.about.view.AboutActivity::class.java
+                )
+            )
+        }
     }
 
     private fun signInWithGoogleCredentialManager() {

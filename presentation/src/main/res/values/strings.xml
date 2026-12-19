@@ -203,4 +203,12 @@
         <item quantity="one">%d country</item>
         <item quantity="other">%d countries</item>
     </plurals>
+
+    <!-- App Story & Illustration strings -->
+    <string name="about_title">About</string>
+    <string name="about_story">Travelling started during my immigration to Canada, when I constantly had to list every country I had visited, with dates. I made the app I needed then: a simple record of the countries and cities you have explored. Illustrations by my sister, Anna Turska.</string>
+    <string name="content_description_illustration_story">Postcard illustration of a traveler for the app story by Anna Turska</string>
+    <string name="content_description_illustration_empty_state">Postcard illustration of a traveler for empty state by Anna Turska</string>
+    <string name="content_description_illustration_share">Postcard illustration banner with visited countries count by Anna Turska</string>
+    <string name="action_about">About</string>
 </resources>

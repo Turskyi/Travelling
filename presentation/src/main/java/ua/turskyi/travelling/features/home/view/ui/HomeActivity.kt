@@ -254,6 +254,16 @@ class HomeActivity : AppCompatActivity(), DialogInterface.OnDismissListener,
                 true
             }
 
+            R.id.action_about -> {
+                startActivity(
+                    Intent(
+                        this,
+                        ua.turskyi.travelling.features.about.view.AboutActivity::class.java
+                    )
+                )
+                true
+            }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -483,9 +493,11 @@ class HomeActivity : AppCompatActivity(), DialogInterface.OnDismissListener,
     private fun showFloatBtn(visitedCountries: List<Country>?) =
         if (visitedCountries.isNullOrEmpty()) {
             binding.floatBtnLarge.show()
+            binding.cardEmptyState.visibility = View.VISIBLE
             binding.floatBtnSmall.visibility = View.GONE
         } else {
             binding.floatBtnLarge.hide()
+            binding.cardEmptyState.visibility = View.GONE
             binding.floatBtnSmall.show()
         }
 

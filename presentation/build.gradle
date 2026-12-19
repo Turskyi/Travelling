@@ -23,8 +23,8 @@ android {
         applicationId "ua.turskyi.travelling"
         minSdkVersion rootProject.min_sdk_version
         targetSdkVersion rootProject.target_sdk_version
-        versionCode rootProject.version_code
-        versionName rootProject.version_name
+        versionCode libs.versions.versionCode.get().toInteger()
+        versionName libs.versions.versionName.get()
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // to ensure that the translations of Firebase library are relevant to the application
